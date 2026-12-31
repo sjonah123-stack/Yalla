@@ -157,6 +157,13 @@ shop, collect, stories) call `awardSeals`, never `settle` (settle would pay ches
 - Stories live in `src/data/stories/{a,b,c}.ts` (ids `st-a01`… stable forever); tags are exact
   substrings of the line → root id; `src/data/stories.test.ts` enforces it. A story unlocks
   when every tagged root has been seen.
+- Legal pages: `privacy.html` / `terms.html` at the repo root are static Vite entries (web build
+  only) styled by `src/styles/legal.css` on the app's tokens and fonts; served at `/privacy` and
+  `/terms` (rewrites in `firebase.json`, a Workbox `navigateFallbackDenylist` entry). They state
+  what the code does, so a change to what is stored, synced or sent (a new Firestore doc, a third
+  party, analytics) must update them and their "Last updated" date. In-app links live in
+  `src/components/Legal.tsx` and are hidden under `__ARTIFACT__`. `public/og-image.png` comes
+  from `node scripts/og-image.mjs`.
 - Push reminders: `functions/` (scheduled `remind`, web-push, secret `VAPID_PRIVATE_KEY`),
   `public/push-sw.js` imported into the Workbox SW; subscriptions in Firestore `push/{uid}`.
 

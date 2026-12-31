@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSheetDrag } from "../components/useSheetDrag";
+import { LegalLinks, SignInTerms } from "../components/Legal";
 import type React from "react";
 import { useProgress } from "../store/progress";
 import { useSession } from "../store/session";
@@ -333,6 +334,7 @@ export default function Settings({ onClose }: { onClose: () => void }) {
               </button>
             ),
           )}
+        {loadCloud && cloud.status !== "signed-in" && <SignInTerms />}
         {loadCloud && <ReminderRow />}
         {row(
           "Flagged roots",
@@ -370,6 +372,7 @@ export default function Settings({ onClose }: { onClose: () => void }) {
         {copyText && (
           <textarea
             className="copybox"
+            aria-label="Flagged roots, ready to copy"
             readOnly
             value={copyText}
             onFocus={(e) => e.currentTarget.select()}
@@ -424,7 +427,7 @@ export default function Settings({ onClose }: { onClose: () => void }) {
         <button
           type="button"
           className="btn text"
-          style={{ marginTop: 10, padding: "8px 0", color: "var(--coral-deep)" }}
+          style={{ marginTop: 10, padding: "8px 0", color: "var(--hilite)" }}
           onClick={async () => {
             const v = await useUi.getState().confirm({
               title: "Reset progress?",
@@ -448,6 +451,7 @@ export default function Settings({ onClose }: { onClose: () => void }) {
         >
           Reset progress
         </button>
+        <LegalLinks />
       </div>
     </div>
   );

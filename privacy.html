@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4ecdf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c0f20" media="(prefers-color-scheme: dark)" />
+    <title>Privacy policy · Yalla</title>
+    <meta name="description" content="What Yalla stores, where and why: no ads, no analytics, and progress that stays on your device unless you sign in." />
+    <link rel="canonical" href="https://yalla-roots.web.app/privacy" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="stylesheet" href="/src/styles/legal.css" />
+    <script>
+      // Follow the theme chosen in the app's Settings (same origin, same local storage).
+      try {
+        var t = JSON.parse(localStorage.getItem("yalla.v3")).settings.theme;
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="legal">
+      <header class="legal-top">
+        <a class="wordmark" href="/" lang="he" dir="rtl" aria-label="Yalla, back to the app"
+          >יאללה<span class="dot">.</span></a
+        >
+        <a class="back" href="/">Back to the app</a>
+      </header>
+      <main class="card">
+        <h1>Privacy policy</h1>
+        <p class="updated">Last updated: 31 December 2026</p>
+        <p class="lead">
+          Yalla has no ads, no analytics and no trackers. Without signing in, your progress stays on
+          your device. If you sign in with Google, your progress is also saved to your account so it
+          can follow you between devices.
+        </p>
+
+        <h2>Who runs Yalla</h2>
+        <p>
+          Yalla is a free Hebrew-roots trainer run by Jonah Smith, an individual (“I”, “me”). This
+          policy covers the website at yalla-roots.web.app and its older address,
+          yalla-677b9.web.app. Questions or requests:
+          <a href="mailto:jonah@yaffogroup.com">jonah@yaffogroup.com</a>.
+        </p>
+
+        <h2>What is stored on your device</h2>
+        <p>Yalla keeps these in your browser’s storage so the app works, including offline:</p>
+        <ul>
+          <li>
+            <strong>Your learning record</strong> (local storage, key <code>yalla.v3</code>): which
+            roots, words, phrases and stories you have met and how you answered, review dates, XP,
+            streak and daily history, gems, seals, shop, Shuk, quest and league state, recent
+            mistakes, your settings, and any roots you flagged together with the note you typed.
+          </li>
+          <li>
+            <strong>A few small preferences</strong>, such as the listening pace and your flashcard
+            choices.
+          </li>
+          <li>
+            <strong>The app itself</strong>: a service worker caches the app’s files so it opens
+            without a connection.
+          </li>
+        </ul>
+        <p>If you never sign in, this record is not sent to me and is not stored on any server.</p>
+
+        <h2>If you sign in with Google</h2>
+        <p>Signing in is optional. If you do:</p>
+        <ul>
+          <li>
+            Google shares your name, email address, profile picture address and a user ID with the
+            app. They are held in Firebase Authentication, a Google service. Yalla uses them only to
+            sign you in and to show which account you are using.
+          </li>
+          <li>
+            Your learning record (the same one described above) is saved as a single document in
+            Cloud Firestore, a Google database, under your user ID, and kept in step between your
+            devices. The database rules allow each signed-in person to read and write only their own
+            document.
+          </li>
+          <li>
+            Your browser also keeps your sign-in session and an offline copy of that document, so
+            the app keeps working without a connection.
+          </li>
+        </ul>
+        <p>
+          As the owner of the project I am technically able to see what is in the database. I do
+          not sell it, share it or use it for advertising.
+        </p>
+
+        <h2>Daily reminders</h2>
+        <p>
+          Reminders are off until you turn them on in Settings, and need you to be signed in. When
+          they are on, Yalla stores a second document under your user ID with your browser’s push
+          subscription (an address at your browser’s push service and two keys), the hour you
+          picked, your time zone, whether reminders are on, and when the last one was sent.
+        </p>
+        <p>
+          A scheduled Google Cloud Function checks these every 15 minutes, looks at your last day of
+          practice and your streak to decide whether a reminder is needed, and sends a short
+          notification through your browser’s push service (run by Google, Apple, Mozilla or
+          Microsoft, depending on your browser). The notification may mention your streak. If a send
+          fails, the function logs your user ID and the error so the fault can be found. You can
+          turn reminders off at any time in Settings.
+        </p>
+
+        <h2>Audio</h2>
+        <p>
+          Hebrew words are read aloud by the text-to-speech voice built into your device or browser.
+          Yalla prefers a voice that runs on the device. Some browsers offer voices that work by
+          sending the text, a Hebrew word from the course, to the browser maker’s servers. Yalla
+          never uses your microphone and makes no recordings.
+        </p>
+
+        <h2>Cookies and similar storage</h2>
+        <p>
+          Yalla sets no cookies of its own. It uses your browser’s local storage, IndexedDB and
+          cache for the things listed above, all of which the app needs in order to work. There are
+          no advertising or analytics cookies and no third-party trackers, which is why you will not
+          see a cookie banner. When you sign in, Google’s own sign-in pages may use Google’s cookies
+          under Google’s policy.
+        </p>
+
+        <h2>Who else handles your data</h2>
+        <ul>
+          <li>
+            <strong>Google (Firebase and Google Cloud)</strong> hosts the site and, if you sign in,
+            runs sign-in, the database and the reminder function. Like any web host, Google receives
+            your IP address and basic browser details when the app loads, and the app loads Google’s
+            sign-in component so that the Sign in button works. Google may process data on servers
+            outside your country. See
+            <a href="https://policies.google.com/privacy" rel="noopener">Google’s privacy policy</a>
+            and
+            <a href="https://firebase.google.com/support/privacy" rel="noopener"
+              >Privacy and security in Firebase</a
+            >.
+          </li>
+          <li>
+            <strong>Your browser’s push service</strong> delivers reminders, if you turn them on.
+          </li>
+        </ul>
+        <p>Nobody else. Yalla has no ad networks, analytics providers or data brokers.</p>
+
+        <h2>How long it is kept</h2>
+        <p>
+          Data on your device stays until you reset it, remove it or clear the site’s data in your
+          browser. Data in your account stays until you reset it or ask me to delete it. Nothing
+          expires automatically.
+        </p>
+
+        <h2>Your choices</h2>
+        <ul>
+          <li>
+            <strong>Reset progress</strong> (Settings) erases your learning record on the device
+            and, if you are signed in, replaces the copy in your account with an empty one.
+          </li>
+          <li>
+            <strong>Sign out</strong> (Settings) lets you remove your progress from the device and
+            stops reminders to it.
+          </li>
+          <li>
+            <strong>Clearing the site’s data</strong> in your browser removes everything Yalla
+            stored on that device.
+          </li>
+          <li>
+            <strong>To delete your account entirely</strong> (the sign-in record, the progress
+            document and the reminder document), or to get a copy of what is stored about you, email
+            <a href="mailto:jonah@yaffogroup.com">jonah@yaffogroup.com</a> from the address you sign
+            in with. There is no in-app button for this yet. You can also remove Yalla’s access in
+            your Google account’s settings.
+          </li>
+        </ul>
+        <p>
+          Depending on where you live, the law may give you further rights over your data, such as
+          correcting it or objecting to its use. Email me and I will help.
+        </p>
+
+        <h2>Children</h2>
+        <p>
+          Yalla is not directed at children under 13, and I do not knowingly collect personal
+          information from them. If you believe a child has signed in, email me and I will delete
+          the account.
+        </p>
+
+        <h2>Changes</h2>
+        <p>
+          If this policy changes, the new version will be posted here with a new date at the top.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Jonah Smith, <a href="mailto:jonah@yaffogroup.com">jonah@yaffogroup.com</a>. See also the
+          <a href="/terms">Terms of use</a>.
+        </p>
+      </main>
+      <footer class="legal-foot">
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms of use</a>
+        <a href="mailto:jonah@yaffogroup.com">jonah@yaffogroup.com</a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -35,6 +35,8 @@ Progress lives in `localStorage` (`yalla.v3`; older `v2` / `v1` records migrate 
 
 Firebase project `yalla-677b9`: Hosting + Firestore (`firestore.rules` allows each user only their own document) + Google sign-in. The public web config is committed in `src/lib/firebase-config.ts`. On the hosting origins listed in `FIRST_PARTY_AUTH_HOSTS` the app uses its own origin as `authDomain` (every Hosting site serves `/__/auth/*`), so sign-in is first-party: that is what lets the redirect flow complete on iPhones and installed PWAs, where Safari blocks the third-party storage a cross-origin `authDomain` needs. Phones and installed apps sign in by redirect, desktops by popup. Each listed host's `https://<host>/__/auth/handler` must be an authorized redirect URI on the project's OAuth client in Google Cloud (Credentials → "Web client (auto created by Google Service)"); elsewhere (dev server) the default `yalla-677b9.firebaseapp.com` domain and the popup flow are used. Google sign-in is enabled in the console and both web.app hosts are authorized domains.
 
+The [privacy policy](https://yalla-roots.web.app/privacy) and [terms of use](https://yalla-roots.web.app/terms) are static pages (`privacy.html`, `terms.html`) built beside the app and linked from Settings and next to the sign-in controls; `public/` also carries `robots.txt`, `sitemap.xml`, `favicon.ico` and the link-preview image (`og-image.png`, regenerated with `node scripts/og-image.mjs`).
+
 ## How it works
 
 ### v1.2: everyday phrases in the first lessons, flashcards for every root
