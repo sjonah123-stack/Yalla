@@ -63,7 +63,7 @@ h2 {
   font-weight: 900;
 }
 a {
-  color: var(--coral-deep);
+  color: var(--hilite);
 }
 ::-webkit-scrollbar {
   width: 0;
@@ -2925,6 +2925,39 @@ button.chip {
   color: var(--ink);
   resize: vertical;
   outline: none;
+}
+
+/* Legal: the sign-in line and the Settings footer links to privacy.html / terms.html. */
+.legal-note {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+  padding: 8px 0 12px;
+  text-wrap: balance;
+}
+.legal-note a,
+.legal-links a {
+  font-weight: 700;
+}
+.dark-screen .legal-note {
+  color: inherit;
+  opacity: 0.8;
+  text-align: center;
+  padding: 2px 0 0;
+}
+.dark-screen .legal-note a {
+  color: inherit;
+}
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s5);
+  margin-top: 6px;
+  font-size: var(--t-small);
+}
+.legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* Confirm sheet: sits above the settings modal it is raised from. */

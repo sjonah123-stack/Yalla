@@ -7,6 +7,7 @@ import { useUi } from "../store/ui";
 import { useCloud } from "../store/cloud";
 import { loadCloud } from "../lib/cloud-loader";
 import { MOVED_PARAM } from "../lib/site";
+import { SignInTerms } from "../components/Legal";
 
 const moved =
   typeof location !== "undefined" && new URLSearchParams(location.search).has(MOVED_PARAM);
@@ -79,6 +80,7 @@ export default function Welcome() {
           {cloudStatus === "signing-in" ? "Signing in…" : "Already have progress? Sign in"}
         </button>
       )}
+      {loadCloud && <SignInTerms />}
     </div>
   );
 }

@@ -1,0 +1,141 @@
+/* The static legal pages (privacy.html, terms.html): the Yalla Mobile look without the app.
+   Tokens and the self-hosted fonts are the app's own; nothing here loads from the network. */
+@import "./fonts.css";
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.legal {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(var(--s4) + env(safe-area-inset-top)) calc(var(--s4) + env(safe-area-inset-right))
+    calc(var(--s7) + env(safe-area-inset-bottom)) calc(var(--s4) + env(safe-area-inset-left));
+}
+.legal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s5);
+}
+.wordmark {
+  font-family: var(--font-heb);
+  font-weight: 900;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  padding: var(--s2) 0;
+  border-radius: var(--r-sm);
+}
+.wordmark .dot {
+  color: var(--coral);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s4);
+  border-radius: var(--r-full);
+  background: var(--plum);
+  color: var(--plum-ink);
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--plum-deep);
+}
+.back:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--plum-deep);
+}
+.card {
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  box-shadow: var(--drop);
+  padding: var(--s5) var(--s5) var(--s6);
+}
+h1,
+h2 {
+  font-family: var(--font-heb);
+  font-weight: 900;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 34px;
+}
+h2 {
+  font-size: 22px;
+  margin-top: var(--s6);
+}
+.updated {
+  margin: var(--s2) 0 0;
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.lead {
+  margin: var(--s4) 0 0;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r);
+  background: var(--gold-soft);
+  font-weight: 600;
+}
+p,
+ul {
+  margin: var(--s3) 0 0;
+}
+ul {
+  padding-left: 1.2em;
+}
+li + li {
+  margin-top: var(--s2);
+}
+li::marker {
+  color: var(--coral);
+}
+a {
+  color: var(--hilite);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--stone);
+  border-radius: 6px;
+  padding: 1px 5px;
+  overflow-wrap: anywhere;
+}
+.legal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  margin-top: var(--s6);
+  font-size: var(--t-small);
+}
+.legal-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}

@@ -30,8 +30,11 @@ export default defineConfig({
             },
             workbox: {
               globPatterns: ["**/*.{js,css,html,woff2,png,svg}"],
-              // Firebase Auth serves /__/auth/* on this origin; never answer it with index.html.
-              navigateFallbackDenylist: [/^\/__\//],
+              // Only link previews fetch the share image; don't make every install download it.
+              globIgnores: ["og-image.png"],
+              // Firebase Auth serves /__/auth/* on this origin, and the legal pages are real
+              // files (privacy.html, terms.html); never answer either with index.html.
+              navigateFallbackDenylist: [/^\/__\//, /^\/(privacy|terms)(\.html)?$/],
               // Daily-reminder push + notificationclick handlers (public/push-sw.js).
               importScripts: ["push-sw.js"],
             },
@@ -45,7 +48,11 @@ export default defineConfig({
         modulePreload: false,
         rollupOptions: { output: { inlineDynamicImports: true } },
       }
-    : {},
+    : {
+        // The legal pages are static HTML entries beside the app (the artifact build is the
+        // app alone: one file, no links out).
+        rollupOptions: { input: ["index.html", "privacy.html", "terms.html"] },
+      },
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],
