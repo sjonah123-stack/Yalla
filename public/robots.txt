@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /__/
+
+Sitemap: https://yalla-roots.web.app/sitemap.xml
